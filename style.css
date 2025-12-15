@@ -1,0 +1,158 @@
+:root {
+    --primary-font: 'Jost', sans-serif;
+    --text-color: #333;
+    --accent-color: #f7ba01;
+}
+
+body {
+    font-family: var(--primary-font);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* Top Bar & Navbar */
+.top-bar { font-size: 13px; border-bottom: 1px solid #eee; }
+.navbar-brand { letter-spacing: 2px; }
+.nav-link { font-weight: 500; color: #333 !important; margin: 0 10px; text-transform: uppercase; font-size: 14px; }
+.nav-link:hover { color: var(--accent-color) !important; }
+.sup-badge { font-size: 9px; vertical-align: super; }
+
+
+.carousel-item {
+    height: 600px;
+    position: relative;
+    overflow: hidden;
+}
+.hero-img {
+    max-height: 550px;
+    z-index: 2;
+    position: relative;
+}
+
+
+
+/* HERO BOTTOM NAV  */
+.hero-bottom-nav {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+}
+.hero-bottom-nav .container {
+    padding-left: 0.75rem; 
+}
+.btn-nav {
+    background: none;
+    border: none;
+    font-weight: 700;
+    color: #999;
+    padding: 0 15px 0 0;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+.btn-nav:hover, .btn-nav.active {
+    color: #000;
+}
+.btn-nav.active {
+    color: #000;
+}
+
+
+/*  TEXT SLIDER  */
+.marquee-wrapper {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+}
+.marquee-content {
+    display: inline-block;
+    animation: scroll 20s linear infinite;
+}
+.marquee-content:hover {
+    animation-play-state: paused;
+}
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } 
+}
+
+/*  CARDS  */
+.category-card, .product-card { cursor: pointer; }
+.category-card:hover { background-color: #fff !important; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.cat-arrow {
+    position: absolute; top: 20px; right: 20px; width: 30px; height: 30px;
+    background: #fff; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; color: #333; opacity: 0; transition: 0.3s;
+}
+.category-card:hover .cat-arrow { opacity: 1; }
+
+.product-img-wrap {
+    height: 350px; display: flex; align-items: center; justify-content: center;
+}
+.product-img-wrap img { transition: transform 0.5s; }
+.product-card:hover .product-img-wrap img { transform: scale(1.1); }
+
+.product-icons {
+    position: absolute; right: 10px; bottom: 20px; display: flex; flex-direction: column; gap: 10px;
+    opacity: 0; transform: translateX(20px); transition: all 0.3s ease;
+}
+.product-card:hover .product-icons { opacity: 1; transform: translateX(0); }
+.product-icons button {
+    width: 40px; height: 40px; border-radius: 50%; border: none; background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: 0.2s;
+}
+.product-icons button:hover { background: #333; color: white; }
+
+.add-to-cart-btn {
+    position: absolute; bottom: 0; left: 0; width: 100%; padding: 12px;
+    background: #333; color: white; border: none; text-transform: uppercase;
+    font-weight: 600; font-size: 13px; transform: translateY(100%); transition: transform 0.3s ease;
+}
+.product-card:hover .add-to-cart-btn { transform: translateY(0); }
+
+footer a:hover { color: var(--accent-color) !important; }
+
+/*dropdown */
+@media (min-width: 992px) {
+    .dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+}
+
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mega Menu Styling */
+.dropdown-menu {
+    border-radius: 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: none;
+    padding: 1rem 0;
+}
+
+.dropdown-item {
+    font-size: 14px;
+    padding: 5px 20px;
+    color: #555;
+    transition: 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: transparent;
+    color: var(--accent-color) !important; 
+    padding-left: 25px;
+}
+
+/* Column Headings */
+h6.fw-bold {
+    letter-spacing: 1px;
+    font-size: 14px;
+}
